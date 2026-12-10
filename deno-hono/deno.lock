@@ -1,11 +1,11 @@
 {
   "version": "5",
   "specifiers": {
-    "jsr:@hono/hono@^4.4.13": "4.13.17"
+    "jsr:@hono/hono@^4.4.13": "4.13.24"
   },
   "jsr": {
-    "@hono/hono@4.13.17": {
-      "integrity": "4173fc88f11d5069a97aa9e948210bfd332646072b973fa989f3d4d6f542e62d"
+    "@hono/hono@4.13.24": {
+      "integrity": "d226513c694b0da1a41e460049abf041de0376f26f00a3e7a95e2d8861e4a66a"
     }
   },
   "workspace": {
