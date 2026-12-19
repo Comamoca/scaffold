@@ -15,5 +15,8 @@
   "lockFileMaintenance": {
     "enabled": true
   },
+  "nix": {
+    "enabled": true
+  },
   "schedule": ["on monday"]
 }
