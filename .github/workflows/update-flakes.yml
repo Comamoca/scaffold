@@ -1,0 +1,56 @@
+name: Update Nix Flakes
+
+on:
+  schedule:
+    - cron: "0 17 * * *" # Run daily at 2 AM JST (17:00 UTC)
+  workflow_dispatch:
+
+jobs:
+  update-flakes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+
+      - uses: cachix/cachix-action@v15
+        with:
+          name: scaffold
+          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
+
+      - name: Update flake.lock files
+        run: |
+          nix flake update
+          for dir in flake-basic flake-devenv gleam-basic zig haskell-basic purescript moonbit; do
+            if [ -f "$dir/flake.nix" ]; then
+              echo "Updating $dir..."
+              nix flake update --flake "./$dir"
+            fi
+          done
+
+      - name: Build devShells to populate Cachix
+        run: |
+          for dir in . flake-basic flake-devenv gleam-basic zig haskell-basic purescript moonbit; do
+            if [ -f "$dir/flake.nix" ]; then
+              echo "Building $dir#devShells.x86_64-linux.default ..."
+              nix build "./$dir#devShells.x86_64-linux.default" --no-link || true
+            fi
+          done
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: update flake.lock"
+          title: "chore: Update Nix flake inputs"
+          body: |
+            Automated flake.lock update. Build results have been pushed to Cachix (`scaffold`).
+          branch: update-flakes
+          delete-branch: true
