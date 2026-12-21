@@ -558,10 +558,10 @@ gonzales-pe@^4.3.0:
   dependencies:
     minimist "^1.2.5"
 
-hono@^4.4.12:
-  version "4.13.27"
-  resolved "https://registry.yarnpkg.com/hono/-/hono-4.13.27.tgz#b6d5303ab741a9dcef54d2886676d4115e03b95d"
-  integrity sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==
+hono@^5.0.0:
+  version "5.0.4"
+  resolved "https://registry.yarnpkg.com/hono/-/hono-5.0.4.tgz#8705ab9cb1f277d35693468ae4265c0c644168ae"
+  integrity sha512-W/f29eDpgufXaNC7fciTRv5kWzK8clsJ5a6iK2qqqFA/z+t+Px7XkzV57TTwwOPLZEi2eCzYBEePyJ/vHQQ4nQ==
 
 honox@^0.1.23:
   version "0.1.64"
